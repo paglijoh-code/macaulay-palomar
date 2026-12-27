@@ -31,12 +31,14 @@ sources:
     authors:
       - "Johnny Paglino"
     type: "paper"
-    location: "https://github.com/paglijoh-code/kolakoski-results/tree/main/results/structure/macaulay-conjecture"
+    id: "hexagon:2612.09388"
+    location: "https://hexagonmath.org/abs/2612.09388"
     relationship: "formalizes"
     note: >-
-      Theorem 2, Corollary 7, and Theorem 3 without the amenability. The paper is dated December 2026 and
-      is not published. It is a rewritten version of the public note at the given location (first public on
-      20 December 2026), where Theorems 2 and 3 have the numbers 1 and 2. The author's ORCID is
+      Theorem 2, Corollary 7, and Theorem 3 without the amenability. The paper was published on
+      Hexagon on 27 December 2026 (version 2). It is a rewritten version of a public note (first public on 20
+      December 2026, https://github.com/paglijoh-code/kolakoski-results, folder
+      results/structure/macaulay-conjecture), where Theorems 2 and 3 have the numbers 1 and 2. The author's ORCID is
       0009-0004-6768-9612. The author of the paper is also the author of this formalization.
     author_endorsement: "participated"
   - title: "Group theory of the Kolakoski sequence"
@@ -80,9 +82,9 @@ related_formalizations:
     relationship: "independent"
     note: >-
       Folder kolakoski-group, for the preprint "The transformation groups of the Kolakoski sequence" of
-      26 December 2026 (responsible person Y. Liu; hexagon:2612.08443, doi:10.5281/zenodo.25659594). It
-      reports a different Lean proof of MacAulay's conjecture and of results on the limit group; it builds
-      on the DeepMind files. Not used here, and not run by us.
+      26 December 2026 (responsible person Y. Liu; hexagon:2612.08443, doi:10.5281/zenodo.25659828; version
+      1: doi:10.5281/zenodo.25659594). It reports a different Lean proof of MacAulay's conjecture, found
+      independently, and of results on the limit group; it builds on the DeepMind files. Not used here, and not run by us.
 
 status:
   scope: >-

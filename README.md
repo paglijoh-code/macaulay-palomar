@@ -46,7 +46,8 @@ a group and contains `K_n` is part of `K_eq_J`.
 ## The source
 
 Johnny Paglino, *A proof of MacAulay's conjecture on the groups of iterated run-length decoding*, December
-2026, unpublished. The paper is a rewritten version of a note that has been public since 20 December 2026:
+2026, [hexagon:2612.09388](https://hexagonmath.org/abs/2612.09388) (version 2). The paper is a rewritten version
+of a note that has been public since 20 December 2026:
 <https://github.com/paglijoh-code/kolakoski-results>, folder `results/structure/macaulay-conjecture`. In the
 note, Theorems 2 and 3 of the paper have the numbers 1 and 2. The numbers here are those of the paper.
 
@@ -61,8 +62,9 @@ There is other Lean work on the same subject. It was not used here.
   `arxiv/2605.14234`: MacAulay's theorems, and the conjecture for `n ≤ 3`.
 - Y. Liu, [oeis-conjectures-lean](https://github.com/wray-lee/oeis-conjectures-lean), folder
   `kolakoski-group`, for the preprint *The transformation groups of the Kolakoski sequence* of 26 December
-  2026 (hexagon:2612.08443, doi:10.5281/zenodo.25659594). It reports a different proof of the conjecture,
-  and results on the limit group, and builds on the DeepMind files. We have not run it.
+  2026 (hexagon:2612.08443, doi:10.5281/zenodo.25659828; version 1: doi:10.5281/zenodo.25659594). It reports
+  a different proof of the conjecture, found independently, and results on the limit group, and builds on
+  the DeepMind files. We have not run it.
 
 ## Files
 
