@@ -10,7 +10,7 @@ jobs:
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:
       repository: paglijoh-code/macaulay-palomar
-      commit: 6043d1848114d4b9b52930848c0e99268051b02c
+      commit: c8407b648e07d2aa20e06fb20debf9addda27b10
       pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
       request_id: preflight001
       mode: full
