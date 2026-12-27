@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "MacAulay's conjecture on the groups of iterated run-length decoding"
+  description: >-
+    Let p + q be odd. Iterated run-length decoding over the two letters p and q makes every input word act
+    on the words of length n. N. MacAulay studied the group K_n of these permutations, defined a group J_n
+    that contains it by a recursion, computed the order of J_n, and conjectured K_n = J_n. This project
+    proves the conjecture for all n, so |K_n| = 2^ceil((2^n + 3n)/6) for n >= 1. MacAulay's results on J_n
+    are proved here as well. The second theorem is about the infinite binary tree: the closures of the
+    decoding groups are conjugate to one another for all pairs p, q with odd sum, and to the closure of
+    one model group. The paper adds that each closure has a dense, finitely generated, amenable subgroup.
+    Here that subgroup is constructed and shown to be isomorphic to the model group, but its amenability,
+    which the paper takes from the literature, is not formalized. The result is about finite groups and
+    their closures. It does not give the frequencies of the letters in the Kolakoski sequence. Discovery,
+    paper and Lean files were made with AI tools, directed by the author. No person has checked the proof
+    line by line.
+  authors:
+    - "Johnny Paglino"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Johnny Paglino"
+
+classification:
+  arxiv: ["math.GR"]
+  msc2020: ["20E08", "20D15", "68R15"]
+
+sources:
+  - title: "A proof of MacAulay's conjecture on the groups of iterated run-length decoding"
+    authors:
+      - "Johnny Paglino"
+    type: "paper"
+    location: "https://github.com/paglijoh-code/kolakoski-results/tree/main/results/structure/macaulay-conjecture"
+    relationship: "formalizes"
+    note: >-
+      Theorem 2, Corollary 7, and Theorem 3 without the amenability. The paper is dated December 2026 and
+      is not published. It is a rewritten version of the public note at the given location (first public on
+      20 December 2026), where Theorems 2 and 3 have the numbers 1 and 2. The author's ORCID is
+      0009-0004-6768-9612. The author of the paper is also the author of this formalization.
+    author_endorsement: "participated"
+  - title: "Group theory of the Kolakoski sequence"
+    authors:
+      - "N. MacAulay"
+    id: "arXiv:2605.14234"
+    type: "paper"
+    relationship: "formalizes"
+    note: >-
+      Preprint, May 2026. Source of the groups K_n, the sets J_n, the maps psi_n, Delta_n and Phi, and of
+      the conjecture. Its results on J_n (that J_n is a group, that Delta_n is a homomorphism onto the
+      dihedral group, that K_n is contained in J_n, and the order of J_n) are proved here, partly in
+      another way: the homomorphism properties are proved on K_n first and pass to J_n by the equality.
+    author_endorsement: "not-contacted"
+  - title: "The Kolakoski sequence and related conjectures about orbits"
+    authors:
+      - "B. Shen"
+    id: "arXiv:1702.08156"
+    type: "paper"
+    relationship: "background"
+    note: "Exp. Math. 29 (2020), 54-65. An earlier description of the automata of the two letters."
+  - title: "On amenability of automata groups"
+    authors:
+      - "L. Bartholdi"
+      - "V. A. Kaimanovich"
+      - "V. V. Nekrashevych"
+    id: "arXiv:0802.2837"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Duke Math. J. 154 (2010), 575-598. The paper uses its Theorem 1.2 for the amenability in Theorem 3.
+      That part is not formalized here.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026"
+    relationship: "independent"
+    note: >-
+      Folder arxiv/2605.14234, by Google DeepMind. Lean files on MacAulay's paper, with MacAulay's theorems
+      and the conjecture for n <= 3. Not used here.
+  - id: "https://github.com/wray-lee/oeis-conjectures-lean"
+    relationship: "independent"
+    note: >-
+      Folder kolakoski-group, for the preprint "The transformation groups of the Kolakoski sequence" of
+      26 December 2026 (responsible person Y. Liu; hexagon:2612.08443, doi:10.5281/zenodo.25659594). It
+      reports a different Lean proof of MacAulay's conjecture and of results on the limit group; it builds
+      on the DeepMind files. Not used here, and not run by us.
+
+status:
+  scope: >-
+    Formalized with full proofs: Theorem 2 and Corollary 7 of the paper; the results of MacAulay that the
+    paper quotes as Theorem 1; and Theorem 3 without the amenability. Not formalized: the amenability of
+    the model group, which the paper takes from the literature; the remark that the closures for (1, 2) and
+    (1, 4) are different subgroups; and the computer checks of the paper. None of these is used.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI agents wrote the Lean files from the written proof and checked them with Lean 4.36.0 and
+        Mathlib v4.36.0. The part needed here was then moved to Lean's module system, and the statement
+        file and the documentation were added.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "one local computer for the Lean checks"
+      prompting_notes: >-
+        The agents were asked to formalize the published statements, without sorry, native_decide or added
+        axioms.
+  spend_usd: "subscription-based"
+  notes: >-
+    The results were discovered with AI research tools, directed by the author. Theorem 3 was proposed,
+    with an outline of a proof, by an outside reviewer that was an AI system. The text of the paper was
+    written mainly by AI tools. The Lean files and this metadata were written by AI tools. The author
+    chose the goals and is responsible for the publication.
+
+fidelity:
+  divergences: >-
+    The groups Aut(n) are Mathlib's iterated wreath products, and their products are read from left to
+    right, as in MacAulay's paper. Permutations of the infinite tree are composed from right to left. Words
+    over {p, q} are written as strings of bits. The numbers p and q are natural numbers, and 0 is allowed;
+    the paper takes them positive. The maps psi_n and Delta_n are defined on all of Aut(n) by MacAulay's
+    recursion, with division by p + q read as multiplication by the inverse modulo a power of 2, and
+    their values for n = 0 are conventions. J_n is defined as a set; that it is a group follows from
+    K_n = J_n. The dihedral group is given by pairs with an explicit product. The closure of a group is
+    defined by agreement on all strings of length at most n, for every n. In the proof of Theorem 3, the
+    finite-level step uses psi_n and Delta_n in place of the paper's characters. No other divergences are
+    known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic), a separate session"
+  notes: >-
+    A separate AI session compared the definitions and statements of Challenge.lean, and this metadata,
+    with the paper, and found no difference beyond those listed under fidelity. It did not compile the
+    project and did not read the Lean proofs line by line.
+    No person has checked the proof line by line, and there has been no peer review. AI systems refereed
+    the written proof.
+
+alignment:
+  namespace: "MacaulayGroups"
+  statements:
+    - source: "Theorem 2 (MacAulay's conjecture), K_n = J_n"
+      lean: "MacaulayGroups.K_eq_J"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 2, the order of K_n"
+      lean: "MacaulayGroups.card_K"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 1(a) (MacAulay), Delta_n is a homomorphism onto the dihedral group"
+      lean: "MacaulayGroups.Delta_hom"
+      module: "Solution"
+      status: "proved"
+      note: "Quoted in the paper from MacAulay. Proved here."
+    - source: "Theorem 1(c) (MacAulay), the recursion for the order of J_n"
+      lean: "MacaulayGroups.card_J_succ"
+      module: "Solution"
+      status: "proved"
+      note: "Quoted in the paper from MacAulay. Proved here."
+    - source: "Theorem 1(c) (MacAulay), the order of J_n"
+      lean: "MacaulayGroups.card_J"
+      module: "Solution"
+      status: "proved"
+      note: "Quoted in the paper from MacAulay. Proved here."
+    - source: "Corollary 7, the stabiliser of the first level as a fibre product"
+      lean: "MacaulayGroups.stabiliser_iff"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 7, the involution Phi and the letters"
+      lean: "MacaulayGroups.Phi_letters"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary 7, the order of y_n"
+      lean: "MacaulayGroups.orderOf_y"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 1, the two letters on the infinite tree"
+      lean: "MacaulayGroups.existsUnique_letterPair"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 1, the letters are tree automorphisms"
+      lean: "MacaulayGroups.letterPair_isTreeAut"
+      module: "Solution"
+      status: "proved"
+    - source: "Section 1, the decoding group acts on n bits as K_n"
+      lean: "MacaulayGroups.letterPair_level"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, the model pair"
+      lean: "MacaulayGroups.existsUnique_modelPair"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, conjugation to the model group"
+      lean: "MacaulayGroups.exists_conjugator"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, any two closures are conjugate"
+      lean: "MacaulayGroups.closures_conjugate"
+      module: "Solution"
+      status: "proved"
+    - source: "Theorem 3, the dense subgroup"
+      lean: "MacaulayGroups.exists_dense_model"
+      module: "Solution"
+      status: "proved"
+      note: "The amenability of this subgroup is quoted in the paper from the literature and is not formalized."
+
+acknowledgements: >-
+  The project uses Lean 4 and Mathlib. The layout and the check scripts come from the Palomar template.

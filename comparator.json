@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MacaulayGroups.K_eq_J",
+    "MacaulayGroups.card_K",
+    "MacaulayGroups.Delta_hom",
+    "MacaulayGroups.card_J_succ",
+    "MacaulayGroups.card_J",
+    "MacaulayGroups.stabiliser_iff",
+    "MacaulayGroups.Phi_letters",
+    "MacaulayGroups.orderOf_y",
+    "MacaulayGroups.existsUnique_letterPair",
+    "MacaulayGroups.letterPair_isTreeAut",
+    "MacaulayGroups.letterPair_level",
+    "MacaulayGroups.existsUnique_modelPair",
+    "MacaulayGroups.exists_conjugator",
+    "MacaulayGroups.closures_conjugate",
+    "MacaulayGroups.exists_dense_model"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
